@@ -3,181 +3,181 @@
 #include "lib.h"
 #include <string.h>
 #include <ctype.h>
+#include <stdlib.h>
 
-void thong_ke(char* str)
+int* tao_mang(int n)
 {
-	int tan_so[128] = { 0 };
-	int max = 0;
-	char ky_tu_max = 0;
-
-	while (*str != '\0')
-	{
-		unsigned int i = (unsigned int)*str;
-		tan_so[i]++;
-		str++;
-	}
-	printf("Tan suat xuat hien: \n");
-	for (int i = 0; i < 128; i++)
-	{
-		if (tan_so[i] > 0)
-		{
-			printf("Ky tu %c xuat hien %d lan \n", i, tan_so[i]);
-			if (tan_so[i] > max)
-			{
-				max = tan_so[i];
-				ky_tu_max = i;
-			}
-		}
-	}
-	if (max > 0)
-	{
-		printf("Ky tu xuat hien nhieu nhat: %c \n", ky_tu_max);
-		printf("So lan xuat hien la: %d \n", max);
-	}
-
+	return malloc(n * sizeof(int));
 }
 
-void chuan_hoa_ten(char* str)
+void nhap_mang(int* arr, int n)
 {
-	int dau_tu = 1;
-	int i = 0;
-	int j = 0;
-	while (str[i] != '\0')
+	for (int i = 0; i < n; i++)
 	{
-		if (str[i] != ' ')
+		printf("Nhap arr[%d]: ", i);
+		scanf("%d", &arr[i]);
+	}
+}
+void xuat_mang(int* arr, int n)
+{
+	printf("[ ");
+	for (int i = 0; i < n; i++)
+	{
+		if (i == n - 1) 
 		{
-			if (dau_tu) {
-				str[j] = toupper(str[i]);
-				dau_tu = 0;
-				j++;
-			}
-			else
-			{
-				str[j] = tolower(str[i]);
-				j++;
-			}
-
+			printf("%d ", arr[i]);
 		}
 		else
 		{
-			if (j > 0 && str[j-1] != ' ')
-			{
-				str[j] = ' ';
-				j++;
-				dau_tu = 1;
-			}
+			printf("%d, ", arr[i]);
 		}
-
-		i++;
 	}
-	str[j - 1] = '\0';
+	printf("]\n");
 }
 
-char* tim_ky_tu(char* str, char ki_tu)
+int tinh_tong(int* arr, int n)
 {
-	while (*str != '\0')
+	int tong = 0;
+	for (int i = 0; i < n; i++)
 	{
-		if (*str == ki_tu) return str;
-		str++;
+		tong += arr[i];
 	}
-	return NULL;
+	return tong;
 }
 
-void noi_chuoi(char* str1, char* str2)
+float tinh_trung_binh(int* arr, int n)
 {
-	while (*str1 != '\0')
-	{
-		str1++;
-	}
-	while (*str2 != '\0')
-	{
-		*str1 = *str2;
-		str1++;
-		str2++;
-	}
-	*str1 = '\0';
+	float tb = tinh_tong(arr, n) / (n * 1.0);
+	return tb;
 }
 
-void tim_chuoi_con(char* str1, char* str2)
-{
-	//char str1_bt9[] = "Hello World";
-	//char str2_bt9[] = "lo";
-	int i = 0;
-	int j = 0;
-	while (str1[i] != '\0')
+int* sao_chep_mang(int* arr, int n) {
+	int* arr2 = tao_mang(n);
+	for (int i = 0;i < n; i++) {
+		arr2[i] = arr[i];
+	}
+	return arr2;
+}
+void tach_mang(int* arr, int n) {
+	int so_luong_so_chan = 0;
+	int so_luong_so_le = 0;
+	for (int i = 0; i < n; i++)
 	{
-		if (str1[i] == str2[j])
+		arr[i] % 2 == 0 ? so_luong_so_chan++ : so_luong_so_le++;
+	}
+	int* mang_chan = calloc(so_luong_so_chan, 4);
+	int* mang_le = calloc(so_luong_so_le, 4);
+	int i_chan = 0;
+	int i_le = 0;
+
+	for (int i = 0; i < n; i++)
+	{
+		if (arr[i] % 2 == 0)
 		{
-			j++;
-			if (str2[j] == '\0')
-			{
-				printf("Co tim thay chuoi 2 trong chuoi 1\n");
-				return;
-			}
+			mang_chan[i_chan] = arr[i];
+			i_chan++;
 		}
 		else
 		{
-			i = i - j;
-			j = 0;
+			mang_le[i_le] = arr[i];
+			i_le++;
 		}
-		i++;
+
 	}
-	printf("Khong tim thay chuoi 2 trong chuoi 1\n");
+	printf("Mang chan: ");
+	xuat_mang(mang_chan, so_luong_so_chan);
+	printf("So luong so chan: %d \n", so_luong_so_chan);
+
+	printf("Mang le: ");
+	xuat_mang(mang_le, so_luong_so_le);
+	printf("So luong so le: %d \n", so_luong_so_le);
+
+	free(mang_chan);
+	free(mang_le);
+}
+
+void dem_tan_suat(int* arr, int n)
+{
+	int max = arr[0];
+	for (int i = 0; i < n; i++)
+	{
+		if (arr[i] > max)
+		{
+			max = arr[i];
+		}
+	}
+	int* dem_tan_suat = calloc(max+1, 4);
+	for (int i = 0; i < n;i++)
+	{
+		dem_tan_suat[arr[i]]++;
+	}
+
+	printf("Mang ban dau: ");
+	xuat_mang(arr, n);
+	printf("\n");
+	int so_xuat_hien_nhieu_nhat = 0;
+	int so_lan_xuat_hien_nhieu_nhat = 0;
+	for (int i = 0; i < max+1; i++)
+	{
+		if (dem_tan_suat[i] > 0)
+		{
+			printf("So %d: %d lan\n", i, dem_tan_suat[i]);
+			if (dem_tan_suat[i] > so_lan_xuat_hien_nhieu_nhat)
+			{
+				so_lan_xuat_hien_nhieu_nhat = dem_tan_suat[i];
+				so_xuat_hien_nhieu_nhat = i;
+			}
+		}
+	}
+	printf("So %d xuat hien nhieu nhat: %d lan\n", so_xuat_hien_nhieu_nhat, so_lan_xuat_hien_nhieu_nhat);
+	free(dem_tan_suat);
 }
 
 void main()
 {
-	//5. Đếm tần suất xuất hiện của ký tự: 
-	// Nhập một chuỗi, viết hàm thống kê số lần xuất hiện của từng ký tự 
-	// và tìm ký tự xuất hiện nhiều nhất.
+	int n = 0;
+	printf("Nhap n: ");
+	scanf("%d", &n);
 
-	char str_bt5[] = "Hello world";
-	thong_ke(str_bt5);
+	int* arr = tao_mang(n);
+	nhap_mang(arr, n);
+	xuat_mang(arr, n); // in ra dạng: [ 1, 2, 3, 4 ]
+	int tong = tinh_tong(arr, n);
+	printf("Tong mang: %d \n", tong);
+	float tb = tinh_trung_binh(arr, n);
+	printf("Gia tri trung binh cua mang: %.1f \n", tb);
 
-	//6. Chuẩn hóa chuỗi họ tên: 
-	// Viết hàm xóa khoảng trắng thừa ở đầu, cuối và giữa các từ. 
-	// viết hoa chữ cái đầu mỗi từ và viết thường các chữ cái còn lại. 
-	// Chỉ yêu cầu xử lý chuỗi tiếng Anh không dấu.
+	int* arr2 = sao_chep_mang(arr, n);
+	arr2[0] = 100;
+	xuat_mang(arr, n);
+	xuat_mang(arr2, n);
 
-	char str_bt6[] = "   nGuYen   vAn   tHanH  "; // "Nguyen Van Thanh "
+	//tách và in mảng đã nhập thành 2 mảng chẵn và lẻ riêng biệt
+	//Mảng ban đầu: 1 4 7 8 2 9 6
 
-	printf("Truoc khi chuan hoa: %s \n", str_bt6); //"   nGuYen   vAn   tHanH  "
-	
-	chuan_hoa_ten(str_bt6);
+	//Mang chan : 4 8 2 6
+	//So luong : 4
 
-	printf("Sau khi chuan hoa: %s \n", str_bt6); // "Nguyen Van Thanh"
+	//Mang le : 1 7 9
+	//So luong : 3
+	tach_mang(arr, n); 
 
-	//7. Viết hàm tìm vị trí xuất hiện đầu tiên của một ký tự trong chuỗi 
-	// (trả về con trỏ trỏ đến vị trí đó).
+	// thống kê số lần xuất hiện của từng giá trị trong mảng
+	// 
+	//Mang ban dau: 1 3 2 3 100 1 3 0
+	// 
+	//
+	//So 1 : 2 lan
+	//So 2 : 2 lan
+	//So 3 : 3 lan
+	//So 5 : 1 lan
 
-	char str_bt7[] = "Hello World";
-	char ki_tu = 'o';
+	//So xuat hien nhieu nhat : 3
+	dem_tan_suat(arr, n);
 
-	char* pv = tim_ky_tu(str_bt7, ki_tu);
+	free(arr);
+	free(arr2);
 
-	if (pv != NULL)
-	{
-		printf("da tim thay ki tu %c trong chuoi: %s\n", ki_tu, str_bt7);
-		printf("dia chi: %p \n", pv);
-	}
-	else {
-		printf("khong tim thay ki tu %c trong chuoi: %s\n", ki_tu, str_bt7);
-	}
 
-	//8. Viết hàm nối hai chuỗi sử dụng con trỏ.
-
-	char str1_bt8[100] = "Hello ";
-	char str2_bt8[] = "World";
-
-	noi_chuoi(str1_bt8, str2_bt8);
-
-	printf("Chuoi sau khi noi: %s\n", str1_bt8); // "Hello World"
-
-	//9. Kiểm tra chuỗi B có xuất hiện trong chuỗi A hay không bằng con trỏ.
-
-	char str1_bt9[] = "Hello World";
-	char str2_bt9[] = "lo";
-
-	tim_chuoi_con(str1_bt9, str2_bt9);
 
 }

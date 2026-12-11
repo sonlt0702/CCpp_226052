@@ -1,3 +1,4 @@
+#include "lib.h"
 #include <stdio.h>
 
 float tinh_diem_tb(int diem_toan, int diem_ly, int diem_hoa)
@@ -34,4 +35,14 @@ int do_dai_chuoi(char* str)
 	}
 
 	return len;
+}
+
+phan_so nhan_phan_so(phan_so a, phan_so b)
+{
+	phan_so kq;
+
+	kq.tu_so = a.tu_so * b.tu_so;
+	kq.mau_so = a.mau_so * b.mau_so;
+
+	return kq;
 }

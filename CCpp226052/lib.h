@@ -7,3 +7,10 @@ int tich(int a, int b);
 
 
 int do_dai_chuoi(char* str);
+
+typedef struct {
+	int tu_so;
+	int mau_so;
+} phan_so;
+
+phan_so nhan_phan_so(phan_so a, phan_so b);

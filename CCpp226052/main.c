@@ -5,179 +5,92 @@
 #include <ctype.h>
 #include <stdlib.h>
 
-int* tao_mang(int n)
+typedef struct 
 {
-	return malloc(n * sizeof(int));
+	int chieu_dai;
+	int chieu_rong;
+} hcn;
+
+void in_phan_so(phan_so a)
+{
+	printf("%d/%d\n", a.tu_so, a.mau_so);
 }
 
-void nhap_mang(int* arr, int n)
+phan_so tim_phan_so_lon_nhat(phan_so* arr, int n)
 {
-	for (int i = 0; i < n; i++)
+	phan_so ps_max = arr[0];
+	float gt_max = ps_max.tu_so * 1.0 / ps_max.mau_so;
+	for (int i = 1; i < n; i++)
 	{
-		printf("Nhap arr[%d]: ", i);
-		scanf("%d", &arr[i]);
-	}
-}
-void xuat_mang(int* arr, int n)
-{
-	printf("[ ");
-	for (int i = 0; i < n; i++)
-	{
-		if (i == n - 1) 
+		float gt = arr[i].tu_so * 1.0 / arr[i].mau_so;
+		if (gt > gt_max)
 		{
-			printf("%d ", arr[i]);
-		}
-		else
-		{
-			printf("%d, ", arr[i]);
+			ps_max = arr[i];
+			gt_max = gt;
 		}
 	}
-	printf("]\n");
+	return ps_max;
 }
 
-int tinh_tong(int* arr, int n)
+typedef enum
 {
-	int tong = 0;
-	for (int i = 0; i < n; i++)
-	{
-		tong += arr[i];
-	}
-	return tong;
-}
+	NAM,
+	NU
+} gioi_tinh;
 
-float tinh_trung_binh(int* arr, int n)
+typedef struct
 {
-	float tb = tinh_tong(arr, n) / (n * 1.0);
-	return tb;
-}
+	char* ten;
+	int tuoi;
+	gioi_tinh gt; 
+	float diemtoan;
+	float diemvan;
 
-int* sao_chep_mang(int* arr, int n) {
-	int* arr2 = tao_mang(n);
-	for (int i = 0;i < n; i++) {
-		arr2[i] = arr[i];
-	}
-	return arr2;
-}
-void tach_mang(int* arr, int n) {
-	int so_luong_so_chan = 0;
-	int so_luong_so_le = 0;
-	for (int i = 0; i < n; i++)
-	{
-		arr[i] % 2 == 0 ? so_luong_so_chan++ : so_luong_so_le++;
-	}
-	int* mang_chan = calloc(so_luong_so_chan, 4);
-	int* mang_le = calloc(so_luong_so_le, 4);
-	int i_chan = 0;
-	int i_le = 0;
+} hoc_sinh;
 
-	for (int i = 0; i < n; i++)
-	{
-		if (arr[i] % 2 == 0)
-		{
-			mang_chan[i_chan] = arr[i];
-			i_chan++;
-		}
-		else
-		{
-			mang_le[i_le] = arr[i];
-			i_le++;
-		}
-
-	}
-	printf("Mang chan: ");
-	xuat_mang(mang_chan, so_luong_so_chan);
-	printf("So luong so chan: %d \n", so_luong_so_chan);
-
-	printf("Mang le: ");
-	xuat_mang(mang_le, so_luong_so_le);
-	printf("So luong so le: %d \n", so_luong_so_le);
-
-	free(mang_chan);
-	free(mang_le);
-}
-
-void dem_tan_suat(int* arr, int n)
+void in_thong_tin_hoc_sinh(hoc_sinh hs)
 {
-	int max = arr[0];
-	for (int i = 0; i < n; i++)
-	{
-		if (arr[i] > max)
-		{
-			max = arr[i];
-		}
-	}
-	int* dem_tan_suat = calloc(max+1, 4);
-	for (int i = 0; i < n;i++)
-	{
-		dem_tan_suat[arr[i]]++;
-	}
-
-	printf("Mang ban dau: ");
-	xuat_mang(arr, n);
-	printf("\n");
-	int so_xuat_hien_nhieu_nhat = 0;
-	int so_lan_xuat_hien_nhieu_nhat = 0;
-	for (int i = 0; i < max+1; i++)
-	{
-		if (dem_tan_suat[i] > 0)
-		{
-			printf("So %d: %d lan\n", i, dem_tan_suat[i]);
-			if (dem_tan_suat[i] > so_lan_xuat_hien_nhieu_nhat)
-			{
-				so_lan_xuat_hien_nhieu_nhat = dem_tan_suat[i];
-				so_xuat_hien_nhieu_nhat = i;
-			}
-		}
-	}
-	printf("So %d xuat hien nhieu nhat: %d lan\n", so_xuat_hien_nhieu_nhat, so_lan_xuat_hien_nhieu_nhat);
-	free(dem_tan_suat);
+	char* gt[] = { "Nam", "Nu" };
+	printf("Ten: %s, Tuoi: %d, Gioi tinh: %s, Diem Toan: %.1f, Diem Van: %.1f\n",
+		hs.ten,
+		hs.tuoi,
+		gt[hs.gt],
+		hs.diemtoan,
+		hs.diemvan
+	);
 }
 
 void main()
 {
-	int n = 0;
-	printf("Nhap n: ");
-	scanf("%d", &n);
+	phan_so a = { 1,2 };
+	in_phan_so(a);
+	phan_so b = { 3,4 };
+	in_phan_so(b);
 
-	int* arr = tao_mang(n);
-	nhap_mang(arr, n);
-	xuat_mang(arr, n); // in ra dạng: [ 1, 2, 3, 4 ]
-	int tong = tinh_tong(arr, n);
-	printf("Tong mang: %d \n", tong);
-	float tb = tinh_trung_binh(arr, n);
-	printf("Gia tri trung binh cua mang: %.1f \n", tb);
+	phan_so c = nhan_phan_so(a, b);
 
-	int* arr2 = sao_chep_mang(arr, n);
-	arr2[0] = 100;
-	xuat_mang(arr, n);
-	xuat_mang(arr2, n);
+	in_phan_so(c);
 
-	//tách và in mảng đã nhập thành 2 mảng chẵn và lẻ riêng biệt
-	//Mảng ban đầu: 1 4 7 8 2 9 6
+	// viết hàm tìm phân số lớn nhất trong 1 mảng phân số cho trước
+	phan_so arr[] = {
+		{6,10},
+		{8,12},
+		{5,9},
+		{4,7},
+		{7,11}
+	};
 
-	//Mang chan : 4 8 2 6
-	//So luong : 4
+	phan_so max = tim_phan_so_lon_nhat(arr, sizeof(arr)/sizeof(arr[0]));
+	printf("Phan so lon nhat: ");
+	in_phan_so(max);
 
-	//Mang le : 1 7 9
-	//So luong : 3
-	tach_mang(arr, n); 
+	hoc_sinh hs1 = { "An", 16, NU, 8.5, 7.5 };
+	in_thong_tin_hoc_sinh(hs1);
 
-	// thống kê số lần xuất hiện của từng giá trị trong mảng
-	// 
-	//Mang ban dau: 1 3 2 3 100 1 3 0
-	// 
-	//
-	//So 1 : 2 lan
-	//So 2 : 2 lan
-	//So 3 : 3 lan
-	//So 5 : 1 lan
-
-	//So xuat hien nhieu nhat : 3
-	dem_tan_suat(arr, n);
-
-	free(arr);
-	free(arr2);
-
-
+	// BTVN
+	// bt1: viết hàm tính và trả ra điểm trung bình của 1 học sinh (điểm toán + điểm văn)/2
+	// khai báo mảng bao gồm 5 phần tử hoc_sinh_t, khởi tạo giá trị ban đầu cho nó
+	// bt2: viết hàm tìm học sinh giỏi toán nhất và in thông tin học sinh đó ra
+	// bt3: viết hàm tìm học sinh có điểm trung bình cao nhất và in thông tin của học sinh đó ra
 
 }

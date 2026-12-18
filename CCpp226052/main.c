@@ -81,14 +81,72 @@ int linked_list_get_value(linked_list* ll, int index)
 * @param (linked_list*): địa chỉ của linked list
 * @param (int): vị trí của node cần xóa
 */
-void linked_list_remove_node(linked_list* ll, int index);
-
+void linked_list_remove_node(linked_list* ll, int index)
+{
+	//10->20->30->40->50
+	if (index >= ll->size || index < 0)
+	{
+		return;
+	}
+	node* temp = ll->root_node;
+	node* pre_temp = temp;
+	if (index == 0)
+	{
+		ll->root_node = temp->next_node;
+		free(temp);
+		ll->size--;
+	}
+	else
+	{
+		for (int i = 0; i < index; i++)
+		{
+			pre_temp = temp;
+			temp = (node*)temp->next_node;
+		}
+		pre_temp->next_node = temp->next_node;
+		free(temp);
+		ll->size--;
+	}
+	
+}
 /**
 * @brief Hàm insert 1 node vào linked list tại ví trí bất kì
 * @param (linked_list*): địa chỉ của linked list
 * @param (int): vị trí của node cần insert
 */
-void linked_list_insert_node(linked_list* ll, int index, int val);
+void linked_list_insert_node(linked_list* ll, int index, int val)
+{
+	//10->20->30->40->50
+	//10->20->30->[90]->40->50
+	if (index >= ll->size || index < 0)
+	{
+		return;
+	}
+	node* n = malloc(sizeof(node));
+	n->value = val;
+	n->next_node = NULL;
+
+	node* temp = ll->root_node;
+	node* pre_temp = temp;
+	if (index == 0)
+	{
+		n->next_node = temp;
+		ll->root_node = n;
+		ll->size++;
+	}
+	else
+	{
+		for (int i = 0; i < index; i++)
+		{
+			pre_temp = temp;
+			temp = (node*)temp->next_node;
+		}
+		pre_temp->next_node = n;
+		n->next_node = temp;
+		ll->size++;
+	}
+
+}
 
 
 void main()
@@ -113,4 +171,17 @@ void main()
 
 	int val = linked_list_get_value(&ll, 3);
 	printf("Linked list value tai vi tri 3: %d\n", val);
+
+	printf("--------------\n");
+	linked_list_remove_node(&ll, 2);
+	linked_list_show_all_node(&ll);
+	printf("--------------\n");
+	linked_list_remove_node(&ll, 0);
+	linked_list_show_all_node(&ll);
+	printf("--------------\n");
+	linked_list_insert_node(&ll, 0, 90);
+	linked_list_show_all_node(&ll);
+	printf("--------------\n");
+	linked_list_insert_node(&ll, 3, 120);
+	linked_list_show_all_node(&ll);
 }
